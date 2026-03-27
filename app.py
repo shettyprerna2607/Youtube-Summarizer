@@ -3,7 +3,7 @@ from flask import Flask, render_template, request, redirect
 import google.generativeai as genai
 
 # Configure Gemini API
-API_KEY = "REPLACE THIS WITH YOUR API KEY"  # REPLACE THIS WITH YOUR API KEY
+API_KEY = "AIzaSyAmeXA-WXpP8od4raN2V7-0jtGyrCkpo0c"  # REPLACE THIS WITH YOUR API KEY
 genai.configure(api_key=API_KEY)
 
 app = Flask(__name__)
@@ -35,7 +35,7 @@ def summarize():
     
     if request.method == 'POST':
         youtube_link = request.form.get('youtube_link', '')
-        model = request.form.get('model', 'gemini-2.0-flash-001')
+        model = request.form.get('model', 'gemini-1.5-flash')
         additional_prompt = request.form.get('additional_prompt', '')
         
         try:
@@ -48,4 +48,4 @@ def summarize():
 
 if __name__ == '__main__':
     server_port = os.environ.get('PORT', '8080')
-    app.run(debug=False, port=server_port, host='0.0.0.0')
+    app.run(debug=True, port=server_port, host='0.0.0.0')
